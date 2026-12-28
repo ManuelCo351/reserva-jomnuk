@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+:root {
+  --bg-stone: #f3efe6;
+  --bg-parchment: #eae4d7;
+  --bg-cellar: #191615;
+  --bg-cellar-deep: #141110;
+  --ink-primary: #1a1715;
+  --ink-secondary: #4e4740;
+  --ink-muted: #685f56;
+  --accent-burgundy: #6e1d2a;
+  --accent-burgundy-hover: #54141f;
+  --accent-garnet-dark: #c25866;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-stone: var(--bg-stone);
+  --color-parchment: var(--bg-parchment);
+  --color-cellar: var(--bg-cellar);
+  --color-ink: var(--ink-primary);
+  --color-burgundy: var(--accent-burgundy);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* clip evita desborde horizontal SIN romper position: sticky */
+  overflow-x: clip;
+  background-color: var(--bg-stone);
+  color: var(--ink-primary);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-stone);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Superficies nativas del navegador tematizadas con la paleta de Jomñuk */
+::selection {
+  background-color: var(--accent-burgundy);
+  color: var(--bg-stone);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-parchment);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 23, 21, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-burgundy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-burgundy);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Efectos hover estrictamente para puntero fino (evita sticky hover en mobile) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform 200ms var(--ease-out-expo), background-color 200ms ease,
+      border-color 200ms ease, color 200ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes jomnuk-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -10px, 0) scale(1.012) rotate(-0.9deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) scale(1.022) rotate(1.1deg);
+  }
+  75% {
+    transform: translate3d(0, -7px, 0) scale(1.008) rotate(-0.5deg);
+  }
+}
+
+@keyframes jomnuk-shadow-float {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.82);
+    opacity: 0.62;
+  }
+}
+
+@keyframes jomnuk-pulse-halo {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.16;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.34;
+  }
+}
+
+@keyframes jomnuk-glass-shimmer {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes jomnuk-arrow-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.jomnuk-bottle-float {
+  animation: jomnuk-float 3.2s ease-in-out infinite;
+}
+
+.jomnuk-shadow-float {
+  animation: jomnuk-shadow-float 3.2s ease-in-out infinite;
+}
+
+.jomnuk-pulse-halo {
+  animation: jomnuk-pulse-halo 3.2s ease-in-out infinite;
+}
+
+.jomnuk-glass-shimmer {
+  animation: jomnuk-glass-shimmer 3.2s ease-in-out infinite;
+}
+
+.jomnuk-arrow-nudge {
+  animation: jomnuk-arrow-nudge 2.2s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(243, 239, 230, 0.22) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 550ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .btn-sheen:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .jomnuk-bottle-float,
+  .jomnuk-shadow-float,
+  .jomnuk-pulse-halo,
+  .jomnuk-glass-shimmer,
+  .jomnuk-arrow-nudge {
+    animation: none;
+  }
+}
