@@ -19,7 +19,8 @@ export function Footer() {
 
         <p className="text-xs text-[#C8BFB2]/75 max-w-[52ch]">
           Beber con moderación. Prohibida su venta a menores de 18 años.
-          Ediciones artesanales Malbec Singular 2023 y Malbec Reserva 2024.
+          Ediciones artesanales Malbec Reserva 2024, Malbec Singular 2023 y
+          Grafión Dulce Natural (Sauvignon Blanco).
         </p>
 
         <a

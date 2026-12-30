@@ -1,10 +1,19 @@
-export function CherryMark({ className = "w-5 h-7" }: { className?: string }) {
+import type { CSSProperties } from "react";
+
+export function CherryMark({
+  className = "w-5 h-7",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
     <svg
       viewBox="0 0 36 48"
       fill="none"
       aria-hidden="true"
       className={className}
+      style={style}
     >
       {/* Tallo curvo estilizado */}
       <path

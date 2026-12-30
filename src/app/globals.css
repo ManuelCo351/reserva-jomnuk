@@ -164,8 +164,63 @@ button,
   }
 }
 
+@keyframes jomnuk-marquee-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes jomnuk-intro-rise {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes jomnuk-intro-pop {
+  from {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes jomnuk-intro-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes jomnuk-intro-fade {
+  from {
+    transform: translate3d(0, 6px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.85;
+  }
+}
+
 .jomnuk-bottle-float {
   animation: jomnuk-float 3.2s ease-in-out infinite;
+}
+
+.jomnuk-bottle-float-flank {
+  animation: jomnuk-float 3.8s ease-in-out infinite;
 }
 
 .jomnuk-shadow-float {
@@ -182,6 +237,17 @@ button,
 
 .jomnuk-arrow-nudge {
   animation: jomnuk-arrow-nudge 2.2s ease-in-out infinite;
+}
+
+.jomnuk-marquee-track {
+  animation: jomnuk-marquee-loop 22s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jomnuk-marquee-track:hover {
+    animation-play-state: paused;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -208,9 +274,6 @@ button,
   html {
     scroll-behavior: auto;
   }
-  .jomnuk-bottle-float,
-  .jomnuk-shadow-float,
-  .jomnuk-pulse-halo,
   .jomnuk-glass-shimmer,
   .jomnuk-arrow-nudge {
     animation: none;

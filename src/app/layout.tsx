@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
+import { getSiteUrl } from "@/lib/seo";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -13,28 +14,68 @@ const cormorant = Cormorant_Garamond({
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-dm-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Reserva Jomñuk — Malbec Artesanal de Los Antiguos, Patagonia",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Jomñuk — Vinos Artesanales de Los Antiguos, Patagonia",
+    template: "%s · Vinos Jomñuk",
+  },
   description:
-    "Malbec Reserva 2024 macerado con chips de madera de cerezos de Los Antiguos, Santa Cruz. Un vino de autor de Gastón y Ananías Jomñuk disponible en La Boutique del Vino.",
+    "Vinos artesanales de Gastón y Ananías Jomñuk macerados con chips de cerezos de Los Antiguos, Santa Cruz: Malbec Reserva 2024, Malbec Singular 2023 y Grafión Dulce Natural en La Boutique del Vino.",
+  keywords: [
+    "Jomñuk",
+    "Reserva Jomñuk",
+    "Malbec Reserva 2024",
+    "Malbec Singular 2023",
+    "Grafión Jomñuk",
+    "Sauvignon Blanco Dulce Natural",
+    "vino macerado con chips de cerezo",
+    "vinos de Los Antiguos",
+    "Santa Cruz Patagonia",
+    "La Boutique del Vino Los Antiguos",
+  ],
+  authors: [{ name: "Gastón y Ananías Jomñuk" }],
+  creator: "Vinos Jomñuk",
+  publisher: "La Boutique del Vino",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Reserva Jomñuk — Malbec Artesanal · Los Antiguos, Patagonia",
+    title: "Jomñuk — Vinos Artesanales de Los Antiguos, Patagonia",
     description:
-      "Macerado con chips de cerezos de Los Antiguos y criado en barrica de roble. Disponible en La Boutique del Vino, Martín Fierro 174.",
+      "Malbec Reserva 2024, Malbec Singular 2023 y Grafión Dulce Natural macerados con chips de cerezos de Los Antiguos. Disponibles en La Boutique del Vino, Martín Fierro 174.",
+    url: "/",
+    siteName: "Vinos Jomñuk",
     locale: "es_AR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jomñuk — Vinos Artesanales · Los Antiguos, Patagonia",
+    description:
+      "Malbec Reserva 2024, Malbec Singular 2023 y Grafión Dulce Natural macerados con chips de cerezos patagónicos.",
   },
 };
 
